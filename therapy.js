@@ -173,7 +173,7 @@ function therapyReport(from) {
   if (!l.length) return "";
   return `<table class="rep-t rep-tp"><thead><tr><th>Схема</th><th>Препараты</th><th>Лечит</th><th>Результат</th></tr></thead><tbody>${l.map(p => `<tr>
     <td><b>${esc(p.title)}</b><br><small>${esc([tpActive(p) ? "идёт" : "закончено", p.by, p.date ? fmtDate(p.date) : ""].filter(Boolean).join(", "))}</small></td>
-    <td>${(p.drugs || []).map(d => `${esc(d.name)}${d.how ? `: ${esc(d.how)}` : ""} <small>${esc(tpDrugWhen(d))}</small>`).join("<br>") || "—"}${(p.recs || []).length ? `<br><small>Советы: ${esc(p.recs.map(r => r.text).join("; "))}</small>` : ""}</td>
+    <td>${(p.drugs || []).map(d => `${esc(d.name)}${d.how ? `: ${esc(d.how)}` : ""} <small>${esc(tpDrugWhen(d))}</small>`).join("<br>") || "—"}</td>
     <td>${esc((p.sy || []).map(id => state.symptoms?.[id]?.name).filter(Boolean).join(", ")) || "—"}</td>
     <td>${p.eff ? esc(TP_EFF_NAME[p.eff]) : "—"}${tpCompare(p).map(c => `<br><small>${esc(c.s.name)}: ${dyNum(c.a)} → ${dyNum(c.b)}</small>`).join("")}</td></tr>`).join("")}</tbody></table>`;
 }

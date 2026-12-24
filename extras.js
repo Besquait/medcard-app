@@ -402,8 +402,8 @@ function reportHtml(opt = {}) {
   const q = state.prefs?.questions || "";
   const sec = (t, body) => body ? `<section class="rep-sec"><h4>${t}</h4>${body}</section>` : "";
   return `<article class="rep">
-    <header class="rep-head"><div><div class="rep-kicker">Медкарта · сводка для врача</div><h2>${esc(name || "Пациент")}</h2>
-      <div class="rep-meta">${[p.sex ? (p.sex === "m" ? "мужчина" : "женщина") : "", age ? `${age} ${plural(age, "год", "года", "лет")}` : "", `сформировано ${fmtDate(todayISO())}`].filter(Boolean).join(" · ")}</div></div>
+    <header class="rep-head"><div><div class="rep-kicker">Сводка для врача</div><h2>${esc(name || "Пациент")}</h2>
+      <div class="rep-meta">${[p.sex ? (p.sex === "m" ? "мужчина" : "женщина") : "", age ? `${age} ${plural(age, "год", "года", "лет")}` : "", `сформировано ${fmtDate(todayISO())}`].filter(Boolean).join(", ")}</div></div>
       ${opt.controls ? `<div class="rep-ctl no-print">${csel("data-rep-years", [[1, "За 1 год"], [2, "За 2 года"], [5, "За 5 лет"], [0, "За всё время"]], years)}</div>` : ""}
     </header>
     ${sec("История болезни", anamnesisReport())}
@@ -413,11 +413,10 @@ function reportHtml(opt = {}) {
     ${sec("Давление", bpTxt() ? `<p>${esc(bpTxt())}</p>` : "")}
     ${sec(`Динамика ключевых показателей${years ? ` за ${years} ${plural(years, "год", "года", "лет")}` : ""}`, trendIds.length ? `<table class="rep-t"><thead><tr><th>Показатель</th><th>Значения по датам</th><th>Тренд</th></tr></thead><tbody>${trendIds.map(m => { const l = bm[m].filter(r => r.date >= from).slice(-5); return `<tr><td>${esc(info(m).ru)} <small>${esc(l[l.length - 1].unit || "")}</small></td><td class="num">${l.map(r => `<span class="rep-v ${status(r) || ""}">${fmt(r.v)}</span> <small>${fmtDate(r.date).slice(3)}</small>`).join(" → ")}</td><td>${spark(l)}</td></tr>`; }).join("")}</tbody></table>` : "")}
     ${sec("Обследования", (() => { const l = studyList().filter(s => (s.date || "") >= from); return l.length ? `<table class="rep-t"><thead><tr><th>Дата</th><th>Обследование</th><th>Итог и заключение</th></tr></thead><tbody>${l.map(s => `<tr><td class="num">${fmtDate(s.date)}</td><td><b>${esc(studyTitle(s))}</b>${s.clinic ? `<br><small>${esc(s.clinic)}</small>` : ""}</td><td>${s.status ? `<b class="${s.status === "ok" ? "" : "high"}">${esc(STATUS_NAME[s.status])}</b>. ` : ""}${esc(s.conclusion || "")}${s.recs ? `<br><small>Рекомендации: ${esc(s.recs)}</small>` : ""}</td></tr>`).join("")}</tbody></table>` : ""; })())}
-    ${sec("Лечение и события", evs.length ? `<ul class="rep-ev">${evs.map(e => `<li><b>${esc(e.title)}</b> · ${esc(EVENT_KIND[e.kind] || "")} · ${fmtDate(e.start)}${e.end ? "–" + fmtDate(e.end) : " → сейчас"}${e.note ? ` · ${esc(e.note)}` : ""}</li>`).join("")}</ul>` : "")}
-    ${opt.controls ? `<section class="rep-sec no-print"><h4>Вопросы к врачу</h4><textarea class="input rep-q" data-rep-q rows="4" placeholder="Что хочешь спросить на приёме — сохранится и попадёт в печать">${esc(q)}</textarea></section>` : ""}
+    ${sec("Изменения и события", evs.length ? `<ul class="rep-ev">${evs.map(e => `<li><b>${esc(e.title)}</b> <small>${e.end ? `${fmtDate(e.start)}–${fmtDate(e.end)}` : `с ${fmtDate(e.start)}`}</small>${e.note ? `<br>${esc(e.note)}` : ""}</li>`).join("")}</ul>` : "")}
+    ${opt.controls ? `<section class="rep-sec no-print"><h4>Вопросы к врачу</h4><textarea class="input rep-q" data-rep-q rows="4" placeholder="Что спросить на приёме">${esc(q)}</textarea></section>` : ""}
     ${q ? `<section class="rep-sec ${opt.controls ? "print-only" : ""}"><h4>Вопросы к врачу</h4><p class="rep-qtext">${esc(q)}</p></section>` : ""}
-    ${sec("Все последние результаты", `<table class="rep-t rep-all"><thead><tr><th>Показатель</th><th>Значение</th><th>Норма</th><th>Дата</th></tr></thead><tbody>${ids.map(m => { const x = latest(m); return `<tr><td>${esc(info(m).ru)}${x.calc ? " <small>расчёт</small>" : ""}</td><td class="num ${status(x) || ""}">${val(x)}</td><td class="num">${norm(x)}</td><td class="num">${fmtDate(x.date)}</td></tr>`; }).join("")}</tbody></table>`)}
-    <footer class="rep-foot">Данные внесены пациентом вручную с бланков лабораторий. Нормы — с бланков или целевые значения из клинических рекомендаций (указаны). Не является медицинским заключением.</footer>
+    <footer class="rep-foot">Данные внесены пациентом с бланков лабораторий.</footer>
   </article>`;
 }
 function openReport() {

@@ -431,8 +431,7 @@ function openSymptom(id) {
     // what it is and the one thing done most often: today's mark or a new episode
     over: () => `${s.note ? `<section class="st-sec"><h4>Как проявляется</h4>${richText(s.note)}</section>` : ""}
       ${s.pattern === "const" ? `<section class="st-sec"><h4>Как сегодня</h4>
-        ${syScale("data-sy-today", "", todayV, { prev: yV, label: "Как сегодня, от 0 до 10", cls: "sy-now" })}
-        <p class="muted sy-hint"${todayV != null ? ` title="Та же цифра ещё раз снимает отметку"` : ""}>${todayV != null ? `Сегодня ${syTen(todayV)}` : "0 не беспокоит, 10 хуже некуда"}</p></section>`
+        ${syScale("data-sy-today", "", todayV, { prev: yV, label: "Как сегодня, от 0 до 10", cls: "sy-now" })}</section>`
         : `<section class="st-sec"><h4>${s.pattern === "once" ? "Было ещё раз?" : "Отметить приступ"}</h4>${logForm(false)}</section>`}`,
     log: () => `${s.pattern === "recur" && log.length ? `<section class="st-sec"><h4>Как часто</h4>
         <div class="sy-stats"><div><b class="num">${syCount(s, 30)}</b><span>приступов за 30 дней</span></div><div><b class="num">${syDaysIn(s, 30)}</b><span>дней с симптомом за 30</span></div><div><b>${esc(syAgo(last))}</b><span>последний раз</span></div></div></section>` : ""}
@@ -487,8 +486,8 @@ function symptomsReport(from) {
   const tried = s => (s.tried || []).map(x => `${esc(x.name)}${x.eff ? `: ${esc(SY_EFF_NAME[x.eff].toLowerCase())}` : ""}`).join("<br>");
   const row = (s, zone) => `<tr>
     <td><b>${esc(s.name)}</b>${sySev(s) > 0 ? ` <small>${syTen(sySev(s))}</small>` : ""}${syPast(s) ? ` <small>прошло${s.end ? " " + fmtDate(s.end) : ""}</small>` : ""}${zone ? `<br><small>${esc(SY_ZONE[syZoneOf(s)])}</small>` : ""}</td>
-    <td>${esc(syOnsetFull(s).join(", ")) || "—"}</td><td>${esc(freq(s))}${syAvg(s, 30) != null ? `<br><small>средняя сила за 30 дней ${syTen(syAvg(s, 30))}</small>` : ""}</td><td>${tried(s) || "—"}</td>
-    <td>${esc(s.note || "")}${(s.trig || []).length ? `<br><small>Провоцирует: ${esc(s.trig.join(", "))}</small>` : ""}</td></tr>`;
+    <td>${esc(syOnsetFull(s).join(", "))}</td><td>${esc(freq(s))}${syAvg(s, 30) != null ? `<br><small>средняя сила за 30 дней ${syTen(syAvg(s, 30))}</small>` : ""}</td><td>${tried(s)}</td>
+    <td>${esc(s.note || "").replace(/\n/g, "<br>")}${(s.trig || []).length ? `<br><small>Провоцирует: ${esc(s.trig.join(", "))}</small>` : ""}</td></tr>`;
   const table = body => `<table class="rep-t rep-sy"><thead><tr><th>Жалоба</th><th>С какого времени</th><th>Как часто</th><th>Что пробовал</th><th>Подробно</th></tr></thead><tbody>${body}</tbody></table>`;
   const main = l.filter(s => s.main && !syPast(s)).sort(syByWeight);
   const rest = l.filter(s => !main.includes(s));

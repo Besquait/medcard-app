@@ -132,6 +132,14 @@ function closePops(except) {
 }
 
 function initUI() {
+  // some browsers and extensions go to the previous page on Backspace: outside a text field the key does nothing here
+  addEventListener("keydown", e => {
+    if (e.key !== "Backspace") return;
+    const t = e.composedPath()[0];
+    const typing = t?.isContentEditable || (t?.matches?.("input, textarea") && !t.readOnly && !t.disabled
+      && !/^(button|submit|reset|checkbox|radio|range|file|image|color)$/.test(t.type));
+    if (!typing) e.preventDefault();
+  }, true);
   // a line under the stuck header once the page has scrolled
   const top = $(".top");
   if (top) addEventListener("scroll", () => top.classList.toggle("stuck", scrollY > 8), { passive: true });

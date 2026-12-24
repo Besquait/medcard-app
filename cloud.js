@@ -188,8 +188,14 @@ async function signIn() {
 async function cloudBoot() {
   cloud.client = window.supabase.createClient(window.MEDCARD_CLOUD.url, window.MEDCARD_CLOUD.key);
   document.getElementById("googleBtn").addEventListener("click", signIn);
+  // initialize() reads the sign-in result from the URL; getSession() alone would hide its error
+  const { error: signInError } = await cloud.client.auth.initialize();
   const { data: { session } } = await cloud.client.auth.getSession();
-  if (!session) { showGate(); return; }
+  if (!session) {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    showGate(signInError ? "Не получилось войти: " + signInError.message : "");
+    return;
+  }
   cloud.user = session.user;
   document.getElementById("localNote")?.remove(); // the browser-only warning is for offline mode
   document.getElementById("gate").hidden = true; document.body.classList.remove("gated");

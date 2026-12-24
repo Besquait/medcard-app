@@ -343,7 +343,9 @@ function setView(v) {
   $$(".top .tabs [data-view]").forEach(b => { if (b.dataset.view === ui.view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   $$("#tabbar [data-tb]").forEach(b => { if (TB_VIEW[b.dataset.tb]) b.setAttribute("aria-current", String(TB_VIEW[b.dataset.tb] === ui.view)); });
   const hash = ui.view === "calendar" ? "" : "#" + ui.view;
-  if (location.hash !== hash) history.replaceState(null, "", hash || location.pathname + location.search);
+  // after Google sign-in the hash carries the session: leave it until the Supabase client has read it
+  const signingIn = /[#&](access_token|error|error_code|error_description)=/.test(location.hash);
+  if (location.hash !== hash && !signingIn) history.replaceState(null, "", hash || location.pathname + location.search);
   if (ui.view === "studies") renderStudies();
   if (ui.view === "symptoms") renderSymptoms();
   if (ui.view === "therapy") renderTherapy();

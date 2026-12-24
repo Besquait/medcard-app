@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=92">
+  <link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
   <div class="gate" id="gate" hidden>
@@ -35,16 +35,13 @@
     <header class="top">
       <a class="brand" href="#"><span class="logo" aria-hidden="true"></span>Медкарта</a>
       <nav class="tabs" aria-label="Разделы">
-        <div class="tab-grp"><button class="tab" data-view="calendar" title="Календарь"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Календарь</span></button><button class="tab" data-view="food" title="Еда"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span>Еда</span></button></div>
-        <div class="tab-grp"><button class="tab" data-view="labs" title="Анализы" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Анализы</span></button><button class="tab" data-view="studies" title="Обследования"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2"/></svg><span>Обследования</span></button><button class="tab" data-view="symptoms" title="Симптомы"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Симптомы</span></button></div>
-        <div class="tab-grp"><button class="tab" data-view="therapy" title="Лечение"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg><span>Лечение</span></button><button class="tab" data-view="drugs" title="Препараты"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="13" rx="2.5"/><path d="M8 8V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V8M12 11.5v6M9 14.5h6"/></svg><span>Препараты</span></button></div>
+        <div class="tab-grp"><button class="tab" data-view="calendar" title="Сегодня"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Сегодня</span></button><button class="tab" data-view="labs" title="Анализы"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Анализы</span></button><button class="tab" data-view="symptoms" title="Здоровье"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Здоровье</span></button></div>
       </nav>
       <div class="top-actions">
         <button class="btn ghost menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span>Данные</span></button>
         <div class="menu" id="menu" hidden>
           <div class="acct" id="acct"></div>
           <button id="reportBtn">Сводка для врача</button>
-          <button id="eventsBtn">События и лечение</button>
           <button id="profileBtn">Профиль: пол и возраст</button>
           <button id="exportBtn">Сохранить копию в файл</button>
           <label class="menu-file">Загрузить из файла<input type="file" id="importInput" accept="application/json,.json"></label>
@@ -53,10 +50,7 @@
       </div>
     </header>
 
-    <div class="seg mob-seg" id="mobSeg" role="tablist" aria-label="Результаты"><button type="button" data-view-go="labs">Анализы</button><button type="button" data-view-go="studies">Обследования</button></div>
-    <div class="seg mob-seg mob-seg2" id="mobSeg2" role="tablist" aria-label="Лечение"><button type="button" data-view-go="therapy">Лечение</button><button type="button" data-view-go="drugs">Препараты</button></div>
     <div id="calendarView" class="studies symptoms calendar" hidden></div>
-    <div id="foodView" class="studies symptoms calendar food" hidden></div>
     <div id="labsView">
     <section class="overview" id="overview" aria-label="Сводка"></section>
     <section class="due" id="due" hidden aria-label="Пора пересдать"></section>
@@ -93,6 +87,8 @@
       </div>
     </section>
 
+    <div id="studiesView" class="studies" hidden></div>
+
     <section class="block" id="historyBlock">
       <div class="block-head"><h2>История сдач</h2>
         <div class="hist-ctl" id="histCtl">
@@ -104,7 +100,6 @@
     </section>
 
     </div>
-    <div id="studiesView" class="studies" hidden></div>
     <div id="symptomsView" class="studies symptoms" hidden></div>
     <div id="therapyView" class="studies symptoms therapy" hidden></div>
     <div id="drugsView" class="studies symptoms drugs" hidden></div>
@@ -113,13 +108,11 @@
   </div>
 
   <nav class="tabbar" id="tabbar" aria-label="Навигация">
-    <button type="button" class="tb" data-tb="calendar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Календарь</span></button>
+    <button type="button" class="tb" data-tb="calendar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Сегодня</span></button>
     <button type="button" class="tb" data-tb="list" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Анализы</span></button>
     
     <button type="button" class="tb tb-add" data-tb="add" aria-label="Внести анализы"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-    <button type="button" class="tb" data-tb="symptoms"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Симптомы</span></button>
-    <button type="button" class="tb" data-tb="therapy"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-45 12 12)" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.5 9.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Лечение</span></button>
-    <button type="button" class="tb" data-tb="food"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Еда</span></button>
+    <button type="button" class="tb" data-tb="symptoms"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Здоровье</span></button>
   </nav>
 
   <dialog id="entry" class="dialog entry-dlg" aria-labelledby="entryTitle">
@@ -181,30 +174,27 @@
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="config.js?v=92"></script>
-  <script src="catalog.js?v=92"></script>
-  <script src="info.js?v=92"></script>
-  <script src="info-hl.js?v=92"></script>
-  <script src="treat.js?v=92"></script>
-  <script src="guides.js?v=92"></script>
-  <script src="panels.js?v=92"></script>
-  <script src="seed.js?v=92"></script>
-  <script src="cloud.js?v=92"></script>
-  <script src="ui.js?v=92"></script>
-  <script src="signif.js?v=92"></script>
-  <script src="extras.js?v=92"></script>
-  <script src="studies.js?v=92"></script>
-  <script src="symptoms.js?v=92"></script>
-  <script src="diary.js?v=92"></script>
-  <script src="calendar.js?v=92"></script>
-  <script src="foods.js?v=92"></script>
-  <script src="foods-nut.js?v=92"></script>
-  <script src="food.js?v=92"></script>
-  <script src="foodnut.js?v=92"></script>
-  <script src="headache.js?v=92"></script>
-  <script src="drugs.js?v=92"></script>
-  <script src="therapy.js?v=92"></script>
-  <script src="drugview.js?v=92"></script>
-  <script src="app.js?v=92"></script>
+  <script src="config.js?v=93"></script>
+  <script src="catalog.js?v=93"></script>
+  <script src="info.js?v=93"></script>
+  <script src="info-hl.js?v=93"></script>
+  <script src="treat.js?v=93"></script>
+  <script src="guides.js?v=93"></script>
+  <script src="panels.js?v=93"></script>
+  <script src="seed.js?v=93"></script>
+  <script src="cloud.js?v=93"></script>
+  <script src="ui.js?v=93"></script>
+  <script src="signif.js?v=93"></script>
+  <script src="extras.js?v=93"></script>
+  <script src="studies.js?v=93"></script>
+  <script src="symptoms.js?v=93"></script>
+  <script src="diary.js?v=93"></script>
+  <script src="calendar.js?v=93"></script>
+  <script src="today.js?v=93"></script>
+  <script src="headache.js?v=93"></script>
+  <script src="drugs.js?v=93"></script>
+  <script src="therapy.js?v=93"></script>
+  <script src="drugview.js?v=93"></script>
+  <script src="app.js?v=93"></script>
 </body>
 </html>

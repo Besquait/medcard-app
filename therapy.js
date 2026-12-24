@@ -48,6 +48,7 @@ function tpCompare(p) {
 /* ---------- page ---------- */
 function renderTherapy() {
   const box = $("#therapyView"); if (!box || box.hidden) return;
+  if (ui.syPage === "head") { morph(box, ""); return; }
   const all = tpList().sort((a, b) => tpStart(b).localeCompare(tpStart(a)));
   const now = all.filter(tpActive), past = all.filter(p => !tpActive(p));
   morph(box, `<div class="st-head"><div><h2>Лечение</h2></div>

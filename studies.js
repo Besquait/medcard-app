@@ -332,28 +332,25 @@ async function deleteStudy(id) {
 }
 
 /* ---------- views ---------- */
-// views: labs (the default), studies, symptoms, therapy; the hash keeps the tab across reloads
-const VIEWS = { calendar: "#calendarView", food: "#foodView", labs: "#labsView", studies: "#studiesView", symptoms: "#symptomsView", therapy: "#therapyView", drugs: "#drugsView" };
-const TB_VIEW = { calendar: "calendar", food: "food", list: "labs", studies: "studies", symptoms: "symptoms", therapy: "therapy", drugs: "drugs" };
+// three sections; a section may hold two blocks. The hash keeps the section across reloads
+const VIEWS = { calendar: ["#calendarView"], labs: ["#labsView", "#studiesView"], symptoms: ["#symptomsView", "#therapyView"] };
+const VIEW_ALIAS = { studies: "labs", therapy: "symptoms" };
+const TB_VIEW = { calendar: "calendar", list: "labs", symptoms: "symptoms" };
 function setView(v) {
-  const prev = ui.view;
+  const prev = ui.view; v = VIEW_ALIAS[v] || v;
   ui.view = VIEWS[v] ? v : "calendar";
   document.body.dataset.view = ui.view;
-  Object.entries(VIEWS).forEach(([k, sel]) => { $(sel).hidden = ui.view !== k; });
+  Object.entries(VIEWS).forEach(([k, l]) => l.forEach(sel => { $(sel).hidden = ui.view !== k; }));
   $$(".top .tabs [data-view]").forEach(b => { if (b.dataset.view === ui.view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   $$("#tabbar [data-tb]").forEach(b => { if (TB_VIEW[b.dataset.tb]) b.setAttribute("aria-current", String(TB_VIEW[b.dataset.tb] === ui.view)); });
   const hash = ui.view === "calendar" ? "" : "#" + ui.view;
   // after Google sign-in the hash carries the session: leave it until the Supabase client has read it
   const signingIn = /[#&](access_token|error|error_code|error_description)=/.test(location.hash);
   if (location.hash !== hash && !signingIn) history.replaceState(null, "", hash || location.pathname + location.search);
-  if (ui.view === "studies") renderStudies();
-  if (ui.view === "symptoms") renderSymptoms();
-  if (ui.view === "therapy") renderTherapy();
-  if (ui.view === "drugs") renderDrugs();
+  if (ui.view === "labs") renderStudies();
+  if (ui.view === "symptoms") { ui.syPage = "list"; renderSymptoms(); renderTherapy(); }
   if (ui.view === "calendar") renderCalendar();
-  if (ui.view === "food") renderFood();
-  $$("#mobSeg [data-view-go], #mobSeg2 [data-view-go]").forEach(b => b.setAttribute("aria-pressed", b.dataset.viewGo === ui.view));
-  if (prev !== ui.view) viewIn($(VIEWS[ui.view]));
+  if (prev !== ui.view) VIEWS[ui.view].forEach(sel => viewIn($(sel)));
   scrollTo({ top: 0 });
 }
 

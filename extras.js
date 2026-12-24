@@ -267,7 +267,7 @@ function openEvents(editId, focusNew) {
         <button type="button" class="btn ghost" data-ev-list>Отмена</button><button type="submit" class="btn primary">Сохранить</button></div>
     </form>` : "";
   const list = eventList();
-  openX(`<div class="dlg-head"><h3>События и лечение</h3><button type="button" class="icon-btn" data-xclose aria-label="Закрыть">×</button></div>
+  openX(`<div class="dlg-head"><h3>${ui.view === "calendar" ? "Изменение" : "События и лечение"}</h3><button type="button" class="icon-btn" data-xclose aria-label="Закрыть">×</button></div>
     <p class="x-lead">Будут полосами на графиках.</p>
     ${form || `<button type="button" class="btn primary" data-ev-new>+ Новое событие</button>`}
     ${!form ? (list.length ? `<div class="ev-list">${list.map(x => `<button type="button" class="ev-row k-${x.kind}" data-ev="${esc(x.id)}">
@@ -554,11 +554,11 @@ function initExtras() {
     if (go && !t.closest("select")) { closeX(); focusRow(go.dataset.goto); return; }
     // events
     if (t.closest("[data-ev-new]")) { ui.confirmEv = null; openEvents(null, true); return; }
-    if (t.closest("[data-ev-list]")) { openEvents(); return; }
+    if (t.closest("[data-ev-list]")) { if (ui.view === "calendar") closeX(); else openEvents(); return; }
     const ev = t.closest("[data-ev]"); if (ev) { ui.confirmEv = null; openEvents(ev.dataset.ev); return; }
     const et = t.closest("[data-ev-title]"); if (et) { $(".ev-form [name=title]").value = et.dataset.evTitle; return; }
     const ed = t.closest("[data-ev-del]");
-    if (ed) { const id = ed.dataset.evDel; if (ui.confirmEv !== id) { ui.confirmEv = id; ed.textContent = "Точно удалить?"; return; } delete state.events[id]; ui.confirmEv = null; save(); renderAll(); openEvents(); toast("Событие удалено"); return; }
+    if (ed) { const id = ed.dataset.evDel; if (ui.confirmEv !== id) { ui.confirmEv = id; ed.textContent = "Точно удалить?"; return; } delete state.events[id]; ui.confirmEv = null; save(); renderAll(); if (ui.view === "calendar") closeX(); else openEvents(); toast("Событие удалено"); return; }
     // compare
     const cf = t.closest("[data-cmp-from]"); if (cf) { const ds = allDates(); openCompare((ds.find(x => x.d < cf.dataset.cmpFrom) || ds[1] || {}).d, cf.dataset.cmpFrom); return; }
     // report
@@ -588,7 +588,7 @@ function initExtras() {
       const ev = { title: String(fd.get("title")).trim(), kind: fd.get("kind") || "other", start: fd.get("start"), end: fd.get("end") || null, note: String(fd.get("note") || "").trim() };
       if (!ev.title || !ev.start) return;
       if (ev.end && ev.end < ev.start) { toast("Конец раньше начала"); return; }
-      state.events ||= {}; state.events[id] = ev; save(); renderAll(); openEvents(); toast("Событие сохранено");
+      state.events ||= {}; state.events[id] = ev; save(); renderAll(); if (ui.view === "calendar") closeX(); else openEvents(); toast("Сохранено");
     } else if (f.matches("[data-prof]")) {
       const born = parseInt(fd.get("born"), 10);
       setPref(["profile"], { sex: fd.get("sex") || undefined, born: born > 1900 && born <= new Date().getFullYear() ? born : undefined });
@@ -665,6 +665,5 @@ function initExtras() {
   });
   const menuAct = (sel, fn) => $(sel).addEventListener("click", () => { $("#menu").hidden = true; fn(); });
   menuAct("#reportBtn", openReport);
-  menuAct("#eventsBtn", () => openEvents());
   menuAct("#profileBtn", openProfile);
 }

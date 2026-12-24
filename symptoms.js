@@ -620,7 +620,21 @@ function initSymptoms() {
       return;
     }
     const ld = t.closest("[data-sy-ldel]");
-    if (ld) { const [d, tt] = ld.dataset.syLdel.split("|"), s = cur(); const i = s.log.findIndex(x => x.d === d && String(x.t || "") === tt), it = i >= 0 ? s.log.splice(i, 1)[0] : null; reopen(); if (it) syUndo(y => (y.log ||= []).splice(i, 0, it)); return; }
+    if (ld) {
+      const [d, tt] = ld.dataset.syLdel.split("|"), id = ui.syOpen, s = cur(), i = s.log.findIndex(x => x.d === d && String(x.t || "") === tt);
+      if (i < 0) { reopen(); return; }
+      const [it] = s.log.splice(i, 1), w = state.days?.[d]?.sy?.[id], v = state.days?.[d]?.syv?.[id];
+      // the day's rating follows the log, else the erased entry comes back as a "day rating" row
+      if (w != null) hxMark(id, d);
+      reopen();
+      syUndo(y => {
+        (y.log ||= []).splice(i, 0, it);
+        if (w == null) return;
+        const x = dyDay(d); (x.sy ||= {})[id] = w;
+        if (v != null) (x.syv ||= {})[id] = v; else if (x.syv) delete x.syv[id];
+      });
+      return;
+    }
     // a day rated only in «Итог дня»: removing the row clears that rating
     const dd = t.closest("[data-sy-ddel]"); if (dd) { const d = dd.dataset.syDdel, id = ui.syOpen, w = state.days?.[d]?.sy?.[id], v = state.days?.[d]?.syv?.[id]; syDaySet(d, id, null); reopen(); syUndo(() => { const x = dyDay(d); (x.sy ||= {})[id] = w; if (v != null) (x.syv ||= {})[id] = v; }); return; }
     const ls = t.closest("[data-sy-lsev]");
